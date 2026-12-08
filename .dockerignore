@@ -1,0 +1,6 @@
+data/
+Imagens/
+node_modules/
+.claude/
+.git/
+*.md

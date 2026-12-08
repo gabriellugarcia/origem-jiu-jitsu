@@ -1,0 +1,26 @@
+# Hospedagem gratuita no Render (Blueprint).
+# O banco de dados fica no Turso (gratuito): preencha TURSO_DATABASE_URL e TURSO_AUTH_TOKEN
+# quando o Render pedir, ao criar o Blueprint.
+services:
+  - type: web
+    name: origem-jiu-jitsu
+    runtime: node
+    plan: free
+    region: virginia        # perto do banco Turso em AWS us-east-1
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/saude
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TZ
+        value: America/Sao_Paulo
+      - key: TRUST_PROXY
+        value: "1"
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: ADMIN_SENHA_INICIAL
+        sync: false
